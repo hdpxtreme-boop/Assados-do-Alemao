@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assados de Carne do Alemão - Cardápio & Pedidos</title>
+    <style>
+        :root {
+            --primary: #8b0000;
+            --primary-hover: #a80000;
+            --bg: #f4f4f6;
+            --card-bg: #ffffff;
+            --text: #222222;
+            --text-muted: #666666;
+            --accent: #25d366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #8b0000, #5c0000);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header-icon {
+            width: 90px;
+            height: 90px;
+            background: white;
+            border-radius: 50%;
+            padding: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 3px solid #ffcc00;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-bottom: 12px;
+        }
+
+        .header-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .header-links a {
+            color: white;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .header-links a:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            border-left: 5px solid var(--primary);
+            padding-left: 10px;
+            margin: 30px 0 15px 0;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+        }
+
+        .product-info h3 {
+            font-size: 1.1rem;
+            color: #111;
+            margin-bottom: 4px;
+        }
+
+        .product-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 8px;
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .btn-add {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-add:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Cart & Checkout Panel */
+        .checkout-panel {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border: 2px solid #eaeaea;
+        }
+
+        .cart-items {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-qty {
+            background: #eee;
+            border: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .totals-summary {
+            background: #fdf5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .total-row.final {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            border-top: 1px solid #f0c0c0;
+            padding-top: 8px;
+            margin-top: 8px;
+        }
+
+        .btn-whatsapp {
+            background-color: var(--accent);
+            color: white;
+            width: 100%;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #20ba5a;
+        }
+
+        .empty-cart-msg {
+            color: var(--text-muted);
+            font-style: italic;
+            text-align: center;
+            padding: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <!-- Ilustração de Frango Sorrindo -->
+        <div class="header-icon">
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+                <!-- Cabeça -->
+                <circle cx="50" cy="55" r="32" fill="#ffcc00"/>
+                <!-- Crista -->
+                <path d="M 40 25 C 38 12, 48 12, 50 24 C 52 10, 62 10, 60 25 Z" fill="#d32f2f"/>
+                <!-- Olhos piscando/sorrindo -->
+                <path d="M 36 48 Q 42 40 48 48" stroke="#222" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <path d="M 52 48 Q 58 40 64 48" stroke="#222" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <!-- Bochechas coradas -->
+                <circle cx="34" cy="56" r="5" fill="#ff8a80" opacity="0.6"/>
+                <circle cx="66" cy="56" r="5" fill="#ff8a80" opacity="0.6"/>
+                <!-- Bico Aberto (Sorrindo) -->
+                <path d="M 42 54 Q 50 50 58 54 Q 50 68 42 54 Z" fill="#ff9800" stroke="#e65100" stroke-width="1.5"/>
+                <!-- Língua -->
+                <path d="M 46 60 Q 50 57 54 60 Q 50 65 46 60 Z" fill="#d32f2f"/>
+                <!-- Barba do Frango (Gogó) -->
+                <path d="M 47 67 C 45 74, 55 74, 53 67 Z" fill="#d32f2f"/>
+            </svg>
+        </div>
+
+        <h1>Assados de Carne do Alemão</h1>
+        <p>Rua Athanásio Rosa, 462 - Centro, Guaramirim - SC, 89270-454</p>
+        <div class="header-links">
+            <a href="https://www.instagram.com/alemaodosassados/" target="_blank">📷 Instagram</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Rua+Athan%C3%A1sio+Rosa,+462+-+Centro,+Guaramirim+-+SC" target="_blank">📍 Como Chegar</a>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- COMBOS -->
+        <h2 class="section-title">Combos Especiais</h2>
+        <div class="menu-grid">
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Combo Casal Galeto</h3>
+                    <p>01 Galeto + 01 Maionese + 01 Coca-Cola 2L</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 59,90</span>
+                    <button class="btn-add" onclick="addToCart('Combo Casal Galeto', 59.90)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Combo Casal Costela</h3>
+                    <p>500g Costela + 01 Maionese + 01 Farofa</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 59,90</span>
+                    <button class="btn-add" onclick="addToCart('Combo Casal Costela', 59.90)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Combo Família</h3>
+                    <p>01 Frango Assado com Recheio + 01 Maionese 400g + 01 Farofa + 01 Vidro de Conserva + 01 Coca-Cola 2L</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 100,00</span>
+                    <button class="btn-add" onclick="addToCart('Combo Família', 100.00)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Combo Premium Família</h3>
+                    <p>1 kg de Costela Bovina + 01 Maionese + 01 Farofa + 01 Vidro de Conserva + 01 Coca-Cola 2L</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 129,00</span>
+                    <button class="btn-add" onclick="addToCart('Combo Premium Família', 129.00)">+ Adicionar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARNES E ASSADOS -->
+        <h2 class="section-title">Carnes & Assados</h2>
+        <div class="menu-grid">
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Frango Recheado</h3>
+                    <p>Unidade inteira recheada e assada na brasa</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 65,00</span>
+                    <button class="btn-add" onclick="addToCart('Frango Recheado', 65.00)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Frango sem Recheio</h3>
+                    <p>Unidade inteira assada na brasa</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 60,00</span>
+                    <button class="btn-add" onclick="addToCart('Frango sem Recheio', 60.00)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Galeto (Meio Frango)</h3>
+                    <p>Metade de um frango assado</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 35,00</span>
+                    <button class="btn-add" onclick="addToCart('Galeto (Meio Frango)', 35.00)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <!-- Costela Bovina sem Osso -->
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Costela Bovina sem Osso (500g)</h3>
+                    <p>Porção de 500g</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 47,50</span>
+                    <button class="btn-add" onclick="addToCart('Costela Bovina sem Osso (500g)', 47.50)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Costela Bovina sem Osso (1 kg)</h3>
+                    <p>Porção de 1 Quilo</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 95,00</span>
+                    <button class="btn-add" onclick="addToCart('Costela Bovina sem Osso (1 kg)', 95.00)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <!-- Cupim -->
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Cupim (500g)</h3>
+                    <p>Porção de 500g</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 59,50</span>
+                    <button class="btn-add" onclick="addToCart('Cupim (500g)', 59.50)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Cupim (1 kg)</h3>
+                    <p>Porção de 1 Quilo</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 119,00</span>
+                    <button class="btn-add" onclick="addToCart('Cupim (1 kg)', 119.00)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <!-- Costelinha Suína -->
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Costelinha Suína (500g)</h3>
+                    <p>Porção de 500g</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 39,95</span>
+                    <button class="btn-add" onclick="addToCart('Costelinha Suína (500g)', 39.95)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Costelinha Suína (1 kg)</h3>
+                    <p>Porção de 1 Quilo</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 79,90</span>
+                    <button class="btn-add" onclick="addToCart('Costelinha Suína (1 kg)', 79.90)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <!-- Matambre Recheado -->
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Matambre Recheado (500g)</h3>
+                    <p>Porção de 500g</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 59,50</span>
+                    <button class="btn-add" onclick="addToCart('Matambre Recheado (500g)', 59.50)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Matambre Recheado (1 kg)</h3>
+                    <p>Porção de 1 Quilo</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 119,00</span>
+                    <button class="btn-add" onclick="addToCart('Matambre Recheado (1 kg)', 119.00)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <!-- Filé Duplo Assado -->
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Filé Duplo Assado (500g)</h3>
+                    <p>Porção de 500g</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 44,50</span>
+                    <button class="btn-add" onclick="addToCart('Filé Duplo Assado (500g)', 44.50)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Filé Duplo Assado (1 kg)</h3>
+                    <p>Porção de 1 Quilo</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 89,00</span>
+                    <button class="btn-add" onclick="addToCart('Filé Duplo Assado (1 kg)', 89.00)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Coxa e Sobrecoxa</h3>
+                    <p>Preço por Peça</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 18,00</span>
+                    <button class="btn-add" onclick="addToCart('Coxa e Sobrecoxa (peça)', 18.00)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Linguiça Assada</h3>
+                    <p>Preço por Unidade</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 6,00</span>
+                    <button class="btn-add" onclick="addToCart('Linguiça Assada (un)', 6.00)">+ Adicionar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ESPETINHOS -->
+        <h2 class="section-title">Espetinhos</h2>
+        <div class="menu-grid">
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Espetinho - Carne de Gado</h3>
+                    <p>Grelhado na brasa</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 10,00</span>
+                    <button class="btn-add" onclick="addToCart('Espetinho Carne de Gado', 10.00)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Espetinho - Coração</h3>
+                    <p>Corações de galinha marinados</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 10,00</span>
+                    <button class="btn-add" onclick="addToCart('Espetinho Coração', 10.00)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Espetinho - Frango</h3>
+                    <p>Cubos de peito de frango</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 10,00</span>
+                    <button class="btn-add" onclick="addToCart('Espetinho Frango', 10.00)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Espetinho - Cafta (Boi Ralado)</h3>
+                    <p>Carne moída temperada na grelha</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 10,00</span>
+                    <button class="btn-add" onclick="addToCart('Espetinho Cafta', 10.00)">+ Adicionar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACOMPANHAMENTOS & OUTROS -->
+        <h2 class="section-title">Acompanhamentos & Sobremesa</h2>
+        <div class="menu-grid">
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Maionese 400g</h3>
+                    <p>Salada de batata artesanal</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 12,00</span>
+                    <button class="btn-add" onclick="addToCart('Maionese 400g', 12.00)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Maionese 700g</h3>
+                    <p>Salada de batata artesanal</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 22,00</span>
+                    <button class="btn-add" onclick="addToCart('Maionese 700g', 22.00)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Farofa da Casa</h3>
+                    <p>Porção de farofa crocante</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 8,00</span>
+                    <button class="btn-add" onclick="addToCart('Farofa da Casa', 8.00)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Polenta Assada (Pedaço)</h3>
+                    <p>Fatia de polenta assada</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 2,50</span>
+                    <button class="btn-add" onclick="addToCart('Polenta Assada (pedaço)', 2.50)">+ Adicionar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Strudel 500g</h3>
+                    <p>Sobremesa folhada tradicional</p>
+                </div>
+                <div class="product-bottom">
+                    <span class="product-price">R$ 35,90</span>
+                    <button class="btn-add" onclick="addToCart('Strudel 500g', 35.90)">+ Adicionar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAINEL DO CARRINHO E CHECKOUT -->
+        <div class="checkout-panel" id="carrinho">
+            <h2 class="section-title" style="margin-top: 0;">Seu Pedido</h2>
+
+            <ul class="cart-items" id="cart-list">
+                <li class="empty-cart-msg">Seu carrinho está vazio. Adicione itens acima!</li>
+            </ul>
+
+            <div class="form-group">
+                <label for="delivery-type">Tipo de Entrega / Retirada:</label>
+                <select id="delivery-type" onchange="updateDeliveryFee()">
+                    <option value="pickup" data-fee="0">Retirar no Estabelecimento (R$ 0,00)</option>
+                    <option value="Amizade (Guaramirim)" data-fee="5">Amizade (Guaramirim) - R$ 5,00</option>
+                    <option value="Avaí" data-fee="5">Avaí - R$ 5,00</option>
+                    <option value="Bananal" data-fee="8">Bananal - R$ 8,00</option>
+                    <option value="Barro Branco" data-fee="12">Barro Branco - R$ 12,00</option>
+                    <option value="Beira Rio" data-fee="10">Beira Rio - R$ 10,00</option>
+                    <option value="Caixa D'água" data-fee="8">Caixa D'água - R$ 8,00</option>
+                    <option value="Centenário" data-fee="10">Centenário - R$ 10,00</option>
+                    <option value="Centro" data-fee="5">Centro - R$ 5,00</option>
+                    <option value="Corticeira" data-fee="10">Corticeira - R$ 10,00</option>
+                    <option value="Escolinha" data-fee="10">Escolinha - R$ 10,00</option>
+                    <option value="Figueira (Guaramirim)" data-fee="6">Figueira (Guaramirim) - R$ 6,00</option>
+                    <option value="Figueira (Jaraguá)" data-fee="8">Figueira (Jaraguá) - R$ 8,00</option>
+                    <option value="Guamiranga" data-fee="12">Guamiranga - R$ 12,00</option>
+                    <option value="Jacu-Açu" data-fee="10">Jacu-Açu - R$ 10,00</option>
+                    <option value="João Pessoa" data-fee="12">João Pessoa - R$ 12,00</option>
+                    <option value="Nova Esperança" data-fee="5">Nova Esperança - R$ 5,00</option>
+                    <option value="Quati" data-fee="10">Quati - R$ 10,00</option>
+                    <option value="Recanto Feliz" data-fee="8">Recanto Feliz - R$ 8,00</option>
+                    <option value="Rio Branco" data-fee="10">Rio Branco - R$ 10,00</option>
+                    <option value="Schroeder 1" data-fee="10">Schroeder 1 - R$ 10,00</option>
+                    <option value="Vieiras" data-fee="10">Vieiras - R$ 10,00</option>
+                    <option value="Vila Amizade" data-fee="10">Vila Amizade - R$ 10,00</option>
+                    <option value="Vila Lalau" data-fee="10">Vila Lalau - R$ 10,00</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="address-group" style="display: none;">
+                <label for="address">Rua e Número da Casa:</label>
+                <input type="text" id="address" placeholder="Ex: Rua Athanásio Rosa, nº 100">
+            </div>
+
+            <div class="form-group">
+                <label for="payment">Forma de Pagamento:</label>
+                <select id="payment">
+                    <option value="Pix">Pix</option>
+                    <option value="Cartão de Débito">Cartão de Débito</option>
+                    <option value="Cartão de Crédito">Cartão de Crédito</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                </select>
+            </div>
+
+            <div class="totals-summary">
+                <div class="total-row">
+                    <span>Subtotal dos Produtos:</span>
+                    <span id="subtotal">R$ 0,00</span>
+                </div>
+                <div class="total-row">
+                    <span>Taxa de Entrega:</span>
+                    <span id="delivery-fee">R$ 0,00</span>
+                </div>
+                <div class="total-row final">
+                    <span>Total Final:</span>
+                    <span id="final-total">R$ 0,00</span>
+                </div>
+            </div>
+
+            <button class="btn-whatsapp" onclick="sendOrder()">
+                📱 Enviar Pedido pelo WhatsApp
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        let cart = [];
+        let deliveryFee = 0;
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            renderCart();
+        }
+
+        function changeQty(name, delta) {
+            const item = cart.find(item => item.name === name);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) {
+                    cart = cart.filter(i => i.name !== name);
+                }
+            }
+            renderCart();
+        }
+
+        function updateDeliveryFee() {
+            const select = document.getElementById('delivery-type');
+            const selectedOption = select.options[select.selectedIndex];
+            deliveryFee = parseFloat(selectedOption.getAttribute('data-fee')) || 0;
+
+            const addressGroup = document.getElementById('address-group');
+            if (select.value === 'pickup') {
+                addressGroup.style.display = 'none';
+            } else {
+                addressGroup.style.display = 'block';
+            }
+
+            renderCart();
+        }
+
+        function renderCart() {
+            const cartList = document.getElementById('cart-list');
+            cartList.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartList.innerHTML = '<li class="empty-cart-msg">Seu carrinho está vazio. Adicione itens acima!</li>';
+                document.getElementById('subtotal').innerText = 'R$ 0,00';
+                document.getElementById('delivery-fee').innerText = 'R$ 0,00';
+                document.getElementById('final-total').innerText = 'R$ 0,00';
+                return;
+            }
+
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.qty;
+                subtotal += itemTotal;
+
+                const li = document.createElement('li');
+                li.className = 'cart-item';
+                li.innerHTML = `
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <small>R$ ${item.price.toFixed(2).replace('.', ',')} x ${item.qty} = R$ ${itemTotal.toFixed(2).replace('.', ',')}</small>
+                    </div>
+                    <div class="cart-item-controls">
+                        <button class="btn-qty" onclick="changeQty('${item.name}', -1)">-</button>
+                        <span>${item.qty}</span>
+                        <button class="btn-qty" onclick="changeQty('${item.name}', 1)">+</button>
+                    </div>
+                `;
+                cartList.appendChild(li);
+            });
+
+            const total = subtotal + deliveryFee;
+
+            document.getElementById('subtotal').innerText = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+            document.getElementById('delivery-fee').innerText = `R$ ${deliveryFee.toFixed(2).replace('.', ',')}`;
+            document.getElementById('final-total').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
+
+        function sendOrder() {
+            if (cart.length === 0) {
+                alert('Por favor, adicione pelo menos um item ao seu carrinho antes de enviar!');
+                return;
+            }
+
+            const deliverySelect = document.getElementById('delivery-type');
+            const selectedOption = deliverySelect.options[deliverySelect.selectedIndex];
+            const addressInput = document.getElementById('address').value.trim();
+            const paymentMethod = document.getElementById('payment').value;
+
+            if (deliverySelect.value !== 'pickup' && addressInput === '') {
+                alert('Por favor, digite o seu endereço para entrega (Rua e Número).');
+                return;
+            }
+
+            let message = "Olá! Gostaria de fazer o seguinte pedido:\n\n";
+
+            let subtotal = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.qty;
+                subtotal += itemTotal;
+                message += `• ${item.qty}x ${item.name} (R$ ${itemTotal.toFixed(2).replace('.', ',')})\n`;
+            });
+
+            message += `\n`;
+
+            if (deliverySelect.value === 'pickup') {
+                message += `• *Opção:* Retirar no Estabelecimento\n`;
+            } else {
+                message += `• *Bairro:* ${deliverySelect.value} (Taxa: R$ ${deliveryFee.toFixed(2).replace('.', ',')})\n`;
+                message += `• *Endereço:* ${addressInput}\n`;
+            }
+
+            const total = subtotal + deliveryFee;
+
+            message += `• *Forma de Pagamento:* ${paymentMethod}\n`;
+            message += `\n*Total: R$ ${total.toFixed(2).replace('.', ',')}*`;
+
+            const phone = "554796072283";
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${phone}?text=${encodedMessage}`;
+
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
